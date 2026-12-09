@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charlie Enlightener — Digital Library</title>
+<meta name="description" content="A growing digital library of public-domain and openly licensed books. Discover something worth reading and download it free.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:title" content="Charlie Enlightener — Digital Library">
+<meta property="og:description" content="Knowledge should never be out of reach. Free, legally distributable ebooks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2E8DA'/%3E%3Ctext x='6' y='24' font-family='serif' font-size='24' fill='%233B2418'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#F2E8DA;--p2:#F2E8DA;--ink:#3B2418;--ink2:rgba(59,36,24,.78);--mut:rgba(59,36,24,.62);--blue:#BEC5FF;--hl:rgba(59,36,24,.2);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{background:var(--p);color:var(--ink);font:400 12px/1.9 "Courier Prime",monospace;letter-spacing:.07em;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+em{font-style:italic;color:var(--blue)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.up{text-transform:uppercase}
+.kick{text-transform:uppercase;color:var(--ink2);letter-spacing:.1em;margin-bottom:20px}
+section{position:relative;border-top:1px solid var(--hl);padding:clamp(72px,12vw,150px) var(--pad)}
+h2{font-size:clamp(34px,5.6vw,76px);max-width:15em}
+.lede{color:var(--ink2);max-width:46ch;margin-top:22px;font-size:13px}
+.btn{display:inline-block;border:1px solid var(--ink);background:transparent;padding:14px 22px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--blue)}.btn:disabled{opacity:.5}
+.btn.f{background:var(--blue);color:var(--ink)}.btn.f:hover{background:var(--ink);color:var(--p)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(242,232,218,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hl)}
+.logo{font-weight:700;text-transform:uppercase;letter-spacing:.1em}.logo i{font-style:normal;color:var(--blue)}
+.links{display:flex;gap:28px;align-items:center;text-transform:uppercase}
+.links a{padding:2px 5px}.links a:hover{background:var(--blue)}
+.ib{background:none;border:0;cursor:pointer;width:34px;height:34px;display:grid;place-items:center}
+#mb{display:none;border:1px solid var(--ink)}
+#mm{display:none;position:fixed;top:58px;left:0;right:0;z-index:49;background:var(--p);border-bottom:1px solid var(--hl);padding:10px var(--pad) 22px}
+#mm.o{display:block}#mm a{display:block;padding:14px 0;border-bottom:1px solid var(--hl);text-transform:uppercase}
+#book{position:fixed;left:0;top:0;width:min(46vw,560px);z-index:1;pointer-events:none;will-change:transform,opacity}
+#book svg{width:100%;height:auto;display:block}
+#hero,#phil,#lib{z-index:2}
+#hero{border-top:0;background:var(--p2);min-height:calc(100vh - 58px);margin-top:58px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:0;overflow:hidden;padding-top:clamp(40px,8vw,90px)}
+#hero h1{font-size:clamp(44px,8.2vw,130px);max-width:9.5em}
+.hs{position:relative;z-index:3}
+.strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--hl);padding:14px 0;text-transform:uppercase;color:var(--ink2);margin-top:40px}
+.wm{display:flex;justify-content:space-between;font-family:Newsreader,serif;text-transform:uppercase;font-size:clamp(34px,7.4vw,150px);line-height:.8;white-space:nowrap;margin:0 calc(var(--pad)*-1);padding:0 1vw;letter-spacing:0;height:.58em;overflow:hidden;color:var(--ink)}
+.wm span{display:inline-block;will-change:transform}
+#hero .wm{height:.62em;margin-top:30px}
+#phil{background:var(--p);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.row{display:grid;grid-template-columns:90px 1fr auto;gap:18px;padding:30px 0;border-top:1px solid var(--hl);align-items:baseline}
+.row:last-child{border-bottom:1px solid var(--hl)}
+.row b,.bk .cat{background:var(--blue);color:var(--ink);padding:0 7px;display:inline-block;justify-self:start;text-transform:uppercase}.row p{color:var(--ink2);font-size:13px}
+#lib{background:var(--p)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin:44px 0 18px;align-items:stretch}
+.ctl input,.ctl select{border:1px solid var(--ink);background:transparent;padding:13px 14px;min-width:0;flex:1 1 220px}
+.ctl select{flex:1 1 240px;text-transform:uppercase}.ctl select.on{background:var(--blue)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:12px;color:var(--ink2);text-transform:uppercase}
+.bk{display:grid;grid-template-columns:110px 1fr auto;gap:clamp(16px,3vw,40px);padding:30px 0;border-bottom:1px solid var(--hl);align-items:start;transition:background .2s}
+.bk:hover{background:rgba(190,197,255,.28)}
+.cv{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--hl)}
+div.cv{background:rgba(190,197,255,.4);display:flex;flex-direction:column;justify-content:space-between;padding:10px;font-family:Newsreader,serif;font-size:14px;line-height:1.15;letter-spacing:0;color:var(--ink)}
+div.cv small{font:10px "Courier Prime",monospace;color:var(--ink2);letter-spacing:.05em}
+.bk h3{font-size:clamp(24px,2.6vw,34px)}
+.bk .au{color:var(--ink2);margin:6px 0}
+.bk .d{color:var(--ink2);max-width:58ch;margin-top:10px}
+.sp{margin-top:12px;color:var(--mut);text-transform:uppercase}.sp b{color:var(--ink);font-weight:700}
+.ac{display:flex;flex-direction:column;gap:10px;min-width:150px}
+.ac .btn{padding:11px 16px;text-align:center}
+.empty{padding:50px 0;font-family:Newsreader,serif;font-size:26px;letter-spacing:-.01em}
+.empty button{margin-top:16px}
+dialog{border:1px solid var(--ink);background:var(--p);color:var(--ink);width:min(960px,94vw);max-height:92vh;overflow:auto;margin:auto;padding:0}
+dialog::backdrop{background:rgba(59,36,24,.55)}
+.dg{display:grid;grid-template-columns:minmax(150px,300px) 1fr;gap:clamp(20px,4vw,50px);padding:clamp(20px,4vw,48px)}
+.dg h3{font-size:clamp(30px,4vw,48px);margin:10px 0}
+.dl{width:100%;border-top:1px solid var(--hl);margin:20px 0}.dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--hl)}
+.cls{display:block;margin:0 0 0 auto;padding:12px var(--pad) 0;background:none;border:0;cursor:pointer;text-transform:uppercase;width:100%;text-align:right}
+.msg{margin-top:12px;color:var(--ink);font-weight:700;min-height:1.9em}
+#read{background:var(--p2)}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:56px;border-top:1px solid var(--hl);padding-top:44px}
+.rd svg path{fill:none;stroke:var(--blue);stroke-width:1.5}
+.pg{border:1px solid var(--ink);background:var(--p);padding:clamp(22px,4vw,48px);min-height:300px}
+.pg .serif{font-size:clamp(18px,2vw,23px);line-height:1.5;letter-spacing:0;margin-top:14px}
+.pn{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.bar{height:1px;background:var(--hl);margin-top:18px;position:relative}.bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0;transition:width .3s}
+.cc{display:flex;gap:18px;border:1px solid var(--ink);padding:14px;margin-bottom:18px;align-items:center}
+.cc .cv{width:60px;flex:none}
+#col{background:var(--p)}
+.col{display:grid;grid-template-columns:70px 1fr 40px;gap:18px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hl);padding:30px 0;cursor:pointer}
+.col:last-child{border-bottom:1px solid var(--hl)}
+.col h3{font-size:clamp(26px,3.6vw,48px);transition:color .2s,transform .3s}
+.col:hover h3{transform:translateX(8px)}.col:hover{background:rgba(190,197,255,.28)}
+.col p{color:var(--ink2);margin-top:6px}.col .ar{text-align:right;font-size:20px}
+#end{background:var(--p2);padding-bottom:0;overflow:hidden}
+#end h2{max-width:12em}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--hl);margin-top:70px;padding:16px 0;text-transform:uppercase}
+.ft div{display:flex;gap:20px;flex-wrap:wrap}
+#end .wm{margin-top:20px;height:.6em}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.nm .rv{opacity:1;transform:none;transition:none}
+@media(max-width:860px){
+.links a{display:none}#mb{display:grid}
+#phil,.rd,.dg{grid-template-columns:1fr}
+.bk{grid-template-columns:84px 1fr}.ac{grid-column:1/-1;flex-direction:row}.ac .btn{flex:1}
+.row{grid-template-columns:70px 1fr auto}
+.col{grid-template-columns:44px 1fr 24px}
+#book{width:70vw}
+.dg .cv{max-width:200px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Primary">
+<a class="logo" href="#hero">Charlie Enlightener<i>.</i></a>
+<div class="links"><a href="#hero">Home</a><a href="#lib">Library</a><a href="#col">Collections</a><a href="#phil">About</a>
+<button class="ib" id="sb" aria-label="Search the library"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
+<button class="ib" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M0 4h16M0 12h16"/></svg></button></div>
+</nav>
+<div id="mm"><a href="#hero">Home</a><a href="#lib">Library</a><a href="#col">Collections</a><a href="#phil">About</a><a href="#end">Contact</a></div>
+
+<div id="book" aria-hidden="true">
+<svg viewBox="0 0 600 420" fill="none" stroke="#3B2418" stroke-width="2"><path d="M40 90 Q170 60 300 100 Q430 60 560 90 L560 340 Q430 310 300 350 Q170 310 40 340Z" fill="#F2E8DA"/><path d="M300 100V350"/><path d="M40 90V350Q170 322 300 360Q430 322 560 350V90" fill="#BEC5FF"/><path d="M70 130Q170 108 280 140M70 160Q170 138 280 170M70 190Q170 168 280 200M70 220Q170 198 280 230M320 140Q430 108 530 130M320 170Q430 138 530 160M320 200Q430 168 530 190" stroke="#3B2418" stroke-opacity=".5" stroke-width="1.2"/><path d="M330 250q50-18 100-10" stroke="#BEC5FF" stroke-width="3"/></svg>
+</div>
+
+<main>
+<section id="hero" aria-labelledby="h1">
+<div class="hs">
+<p class="kick rv">Charlie Enlightener / Digital Library</p>
+<h1 id="h1" class="rv">Knowledge should <em>never be out of reach.</em></h1>
+<p class="lede rv">A growing collection of books, ideas and perspectives. Discover something worth reading and access knowledge freely.</p>
+<div class="btns rv"><a class="btn f" href="#lib">Explore the library</a><a class="btn" href="#phil">Our philosophy</a></div>
+<div class="strip"><span>Digital library</span><span>Open knowledge</span><span>Free ebooks</span></div>
+</div>
+<div class="wm" id="wm1" aria-hidden="true"></div>
+</section>
+
+<section id="phil" aria-labelledby="h2a">
+<div><p class="kick rv">Why Charlie Enlightener</p>
+<h2 id="h2a" class="rv">An open door to a <em>world of ideas.</em></h2>
+<p class="lede rv">Reading introduces us to perspectives beyond our own. Charlie Enlighter exists to make discovering and accessing knowledge easier.</p></div>
+<div class="rv"><div class="row"><b>Access</b><p>Discover reading material across different subjects.</p><span>01</span></div>
+<div class="row"><b>Discovery</b><p>Explore books, authors and ideas from different disciplines.</p><span>02</span></div>
+<div class="row"><b>Knowledge</b><p>Make useful reading material more accessible.</p><span>03</span></div></div>
+</section>
+
+<section id="lib" aria-labelledby="h2b">
+<p class="kick rv">The collection / Digital archive</p>
+<h2 id="h2b" class="rv">Explore the library.</h2>
+<p class="lede rv">A collection of ideas waiting to be discovered.</p>
+<div class="ctl" role="search">
+<input id="q" type="search" placeholder="Search title, author, subject" aria-label="Search books">
+<select id="cat" aria-label="Filter by category"></select>
+<button class="btn" id="clr">Clear search</button><button class="btn" id="rst">Reset filters</button>
+</div>
+<div class="meta" aria-live="polite"><span id="cnt"></span><span id="tot"></span></div>
+<div id="list"></div>
+</section>
+
+<section id="read" aria-labelledby="h2c">
+<p class="kick rv">The reading experience</p>
+<h2 id="h2c" class="rv">Beyond the cover. <em>Into the ideas.</em></h2>
+<div class="rd">
+<div><svg id="ob" viewBox="0 0 400 260" width="100%" aria-hidden="true"><path d="M20 40Q110 20 200 48Q290 20 380 40V220Q290 200 200 228Q110 200 20 220Z"/><path d="M200 48V228"/><path d="M45 85Q110 72 175 90M45 115Q110 102 175 120M45 145Q110 132 175 150M225 90Q290 72 355 85M225 120Q290 102 355 115"/></svg>
+<p style="color:var(--ink2);margin-top:14px">Sample text only. Every book in the library opens as a full file you can keep.</p></div>
+<div><div class="cc"><div class="cv"><span>Sample</span><small>Original text</small></div><div><div class="serif" style="font-size:22px">A Short Essay on Reading</div><small>Preview of an original sample, not a library book.</small></div></div>
+<div class="pg"><small id="pgn" class="up"></small><p class="serif" id="pgt"></p></div>
+<div class="bar"><i id="pgb"></i></div>
+<div class="pn"><button class="btn" id="pv">Previous</button><button class="btn" id="nx">Next</button><span id="pgc"></span></div></div>
+</div>
+</section>
+
+<section id="col" aria-labelledby="h2d">
+<p class="kick rv">Curated reading</p>
+<h2 id="h2d" class="rv">Find your next subject.</h2>
+<div style="margin-top:50px" id="cols"></div>
+</section>
+
+<section id="end" aria-labelledby="h2e">
+<p class="kick rv">Charlie Enlightener</p>
+<h2 id="h2e" class="rv">Every great idea <em>begins with a page.</em></h2>
+<p class="lede rv">Discover a book. Explore a new perspective. Let curiosity take you somewhere new.</p>
+<div class="btns rv"><a class="btn f" href="#lib">Explore the library</a><a class="btn" href="#phil">About Charlie Enlightener</a></div>
+<footer class="ft"><span>Charlie Enlightener.</span><div><a href="#hero">Home</a><a href="#lib">Library</a><a href="#col">Collections</a><a href="#phil">About</a><a href="mailto:hello@YOUR-DOMAIN.com">Contact</a></div><span>&copy; <span id="yr"></span></span></footer>
+<div class="wm" id="wm2" aria-hidden="true"></div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="cls" id="dx">Close — back to library</button><div class="dg" id="db"></div></dialog>
+
+<script>
+/* ===== CENTRAL DATA — add a book: drop cover + file in /images/books and /books, then add an entry here ===== */
+const BOOKS=[
+{id:"book-010",title:"Influencing the Masses",author:"Kleos Brannar",category:"Psychology",description:"A study of the psychology of persuasion and public opinion: how beliefs form, how influence works at scale, and how to recognise it.",cover:"/images/books/influencing-the-masses.webp",file:"/books/influencing-the-masses.pdf",format:"PDF",fileSize:"5.6 MB",access:"free",featured:true},
+{id:"book-001",title:"Meditations",author:"Marcus Aurelius",category:"Philosophy",description:"Private notes on discipline, duty and equanimity, written by a Roman emperor to himself. Public domain translation.",cover:"/images/books/meditations.webp",file:"/books/meditations.epub",format:"EPUB",fileSize:"0.5 MB",access:"free",year:"c. 170–180",featured:true},
+{id:"book-002",title:"The Prince",author:"Niccolò Machiavelli",category:"History",description:"A short, notorious treatise on power and statecraft in Renaissance Italy. Public domain translation.",cover:"/images/books/the-prince.webp",file:"/books/the-prince.epub",format:"EPUB",fileSize:"0.4 MB",access:"free",year:"1532"},
+{id:"book-003",title:"Pride and Prejudice",author:"Jane Austen",category:"Fiction & Literature",description:"Manners, money and misjudgement in Regency England, told with unmatched wit.",cover:"/images/books/pride-and-prejudice.webp",file:"/books/pride-and-prejudice.epub",format:"EPUB",fileSize:"1 MB",access:"free",year:"1813"},
+{id:"book-004",title:"The Interpretation of Dreams",author:"Sigmund Freud",category:"Psychology",description:"The founding text of psychoanalysis. Public domain translation by A. A. Brill.",cover:"/images/books/interpretation-of-dreams.webp",file:"/books/interpretation-of-dreams.pdf",format:"PDF",fileSize:"3 MB",access:"free",year:"1899"},
+{id:"book-005",title:"The Science of Getting Rich",author:"Wallace D. Wattles",category:"Business & Entrepreneurship",description:"An early, influential self-help treatise on wealth and purposeful action.",cover:"/images/books/science-of-getting-rich.webp",file:"/books/science-of-getting-rich.pdf",format:"PDF",fileSize:"0.6 MB",access:"free",year:"1910"},
+{id:"book-006",title:"Relativity: The Special and General Theory",author:"Albert Einstein",category:"Science",description:"Einstein's own account of relativity for general readers. Public domain translation.",cover:"/images/books/relativity.webp",file:"/books/relativity.epub",format:"EPUB",fileSize:"0.7 MB",access:"free",year:"1916"},
+{id:"book-007",title:"Sketch of the Analytical Engine",author:"L. F. Menabrea & Ada Lovelace",category:"Technology",description:"Includes Lovelace's Notes, widely regarded as an early description of computer programming.",cover:"/images/books/analytical-engine.webp",file:"/books/analytical-engine.pdf",format:"PDF",fileSize:"1 MB",access:"free",year:"1843"},
+{id:"book-008",title:"Democracy and Education",author:"John Dewey",category:"Education",description:"Dewey's argument that schooling should prepare people for shared, democratic life.",cover:"/images/books/democracy-and-education.webp",file:"/books/democracy-and-education.pdf",format:"PDF",fileSize:"2 MB",access:"free",year:"1916"},
+{id:"book-009",title:"As a Man Thinketh",author:"James Allen",category:"Personal Development",description:"A brief essay on how thought shapes character and circumstance.",cover:"/images/books/as-a-man-thinketh.webp",file:"/books/as-a-man-thinketh.pdf",format:"PDF",fileSize:"0.3 MB",access:"free",year:"1903"}
+];
+const CATS=["Business & Entrepreneurship","Technology","Personal Development","Psychology","Philosophy","Science","Education","Fiction & Literature","History"];
+const COLS=[["The Business Shelf","Entrepreneurship, management, finance and business thinking.","Business & Entrepreneurship"],["The Human Mind","Psychology, behaviour and understanding people.","Psychology"],["Technology & Tomorrow","Computing, innovation, artificial intelligence and technology.","Technology"],["Ideas That Matter","Philosophy, history and critical thinking.","Philosophy"],["The Learning Collection","Education, science and practical knowledge.","Education"]];
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(RM)document.body.classList.add("nm");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#yr").textContent=new Date().getFullYear();
+
+/* nav */
+const mm=$("#mm"),mb=$("#mb");
+mb.onclick=()=>{const o=mm.classList.toggle("o");mb.setAttribute("aria-expanded",o)};
+mm.onclick=e=>{if(e.target.tagName==="A"){mm.classList.remove("o");mb.setAttribute("aria-expanded",false)}};
+$("#sb").onclick=()=>{$("#lib").scrollIntoView({behavior:RM?"auto":"smooth"});setTimeout(()=>$("#q").focus({preventScroll:true}),RM?0:600)};
+
+/* library */
+const cat=$("#cat"),q=$("#q");
+cat.innerHTML='<option value="">All books</option>'+CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+$("#tot").textContent=BOOKS.length+" books available";
+function cover(b,cls){const i=new Image();i.className="cv "+(cls||"");i.alt="Cover of "+b.title;i.loading="lazy";i.src=b.cover;i.onerror=()=>{const d=document.createElement("div");d.className="cv";d.innerHTML=`<span>${esc(b.title)}</span><small>${esc(b.author)}</small>`;i.replaceWith(d)};return i}
+function render(){
+ const t=q.value.trim().toLowerCase(),c=cat.value;cat.classList.toggle('on',!!c);
+ const r=BOOKS.filter(b=>(!c||b.category===c)&&(!t||[b.title,b.author,b.description,b.category].join(" ").toLowerCase().includes(t)));
+ $("#cnt").textContent=r.length+(r.length===1?" result":" results");
+ const L=$("#list");L.innerHTML="";
+ if(!r.length){L.innerHTML='<div class="empty">No books found. Try another search or explore a different category.<br><button class="btn" id="r2">Reset filters</button></div>';$("#r2").onclick=reset;return}
+ r.forEach(b=>{const el=document.createElement("article");el.className="bk";
+  const w=document.createElement("div");w.appendChild(cover(b));el.appendChild(w);
+  const m=document.createElement("div");m.innerHTML=`<span class="cat">${esc(b.category)}</span><h3>${esc(b.title)}</h3><div class="au">${esc(b.author)}</div><p class="d">${esc(b.description)}</p><p class="sp"><b>${esc(b.format)}</b> · ${esc(b.fileSize)} · <b>Free access</b></p>`;el.appendChild(m);
+  const a=document.createElement("div");a.className="ac";
+  a.innerHTML='<button class="btn v">View details</button><button class="btn f d">Download</button><span class="msg" role="status"></span>';
+  a.querySelector(".v").onclick=()=>detail(b);a.querySelector(".d").onclick=e=>dl(b,e.target,a.querySelector(".msg"));
+  el.appendChild(a);L.appendChild(el)});
+}
+function reset(){q.value="";cat.value="";render()}
+q.oninput=render;cat.onchange=render;$("#rst").onclick=reset;$("#clr").onclick=()=>{q.value="";render();q.focus()};
+async function dl(b,btn,msg){
+ msg.textContent="";btn.disabled=true;
+ try{const r=await fetch(b.file,{method:"HEAD"});const ct=r.headers.get("content-type")||"";
+  if(!r.ok||ct.includes("text/html"))throw 0;
+  const a=document.createElement("a");a.href=b.file;a.download=b.file.split("/").pop();document.body.appendChild(a);a.click();a.remove();
+ }catch(e){msg.textContent="This file is not available yet. Please try again later."}
+ btn.disabled=false}
+const dlg=$("#dlg");
+function detail(b){
+ const d=$("#db");d.innerHTML="";const w=document.createElement("div");w.appendChild(cover(b));d.appendChild(w);
+ const m=document.createElement("div");
+ m.innerHTML=`<span class="cat up">${esc(b.category)}</span><h3 id="dt">${esc(b.title)}</h3><div style="color:var(--ink2)">${esc(b.author)}</div><p style="margin-top:16px;max-width:56ch">${esc(b.description)}</p>
+ <div class="dl"><div><span>Published</span><span>${esc(b.year||"Not verified")}</span></div><div><span>Format</span><span>${esc(b.format)}</span></div><div><span>File size</span><span>${esc(b.fileSize)}</span></div><div><span>Preview</span><span>Not available</span></div></div>
+ <button class="btn f">Download ${esc(b.format)}</button><p class="msg" role="status"></p>`;
+ m.querySelector("button").onclick=e=>dl(b,e.target,m.querySelector(".msg"));
+ d.appendChild(m);dlg.showModal()}
+$("#dx").onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* collections */
+$("#cols").innerHTML=COLS.map((c,i)=>`<button class="col" data-c="${esc(c[2])}"><span>0${i+1}</span><div><h3>${c[0]}</h3><p>${c[1]}</p></div><span class="ar">→</span></button>`).join("");
+$("#cols").onclick=e=>{const b=e.target.closest(".col");if(!b)return;q.value="";cat.value=b.dataset.c;render();$("#lib").scrollIntoView({behavior:RM?"auto":"smooth"})};
+
+/* reading preview (original sample text) */
+const PG=["Most books begin long before the first page. They begin with a question someone could not stop asking.","A good reader is not someone who finishes quickly, but someone who stays long enough to be changed.","Margins are where readers argue back. Leave them wide, and use them.","The last page is rarely the end. It is where the book hands the idea to you."];
+let pi=0;function pg(){$("#pgn").textContent="Sample page "+(pi+1);$("#pgt").textContent=PG[pi];$("#pgc").textContent=(pi+1)+" / "+PG.length;$("#pgb").style.width=((pi+1)/PG.length*100)+"%";$("#pv").disabled=!pi;$("#nx").disabled=pi==PG.length-1}
+$("#pv").onclick=()=>{pi--;pg()};$("#nx").onclick=()=>{pi++;pg()};pg();
+$("#ob").querySelectorAll("path").forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=RM?0:L});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();if(!RM)$("#ob").querySelectorAll("path").forEach(p=>{p.style.transition="stroke-dashoffset 2s ease";p.style.strokeDashoffset=0})}}),{threshold:.35}).observe($("#ob"));
+
+/* one-time reveals */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+
+/* wordmarks */
+const T="CHARLIE ENLIGHTENER".split("");
+function mk(id){const w=$(id);w.innerHTML=T.map(c=>`<span>${c===" "?"&nbsp;":c}</span>`).join("");return[...w.children]}
+const L1=mk("#wm1"),L2=mk("#wm2");
+
+/* scroll-driven: book + wordmarks */
+const bk=$("#book");
+const K=[[0,.66,.2,8,1,1],[.4,.5,.26,-6,1.12,1],[.8,.18,.32,14,1.05,.9],[1.15,.3,.42,-4,.9,.4],[1.5,.4,.5,0,.8,0]]; // p,x,y,rot,scale,opacity
+const KM=[[0,.3,.5,6,1,1],[.4,.2,.52,-6,1.1,1],[.8,.1,.55,10,1,.8],[1.15,.15,.6,-4,.9,.35],[1.5,.2,.62,0,.8,0]];
+const ease=t=>t*t*(3-2*t);
+function pos(p,ks){if(p<=ks[0][0])return ks[0];for(let i=1;i<ks.length;i++){if(p<=ks[i][0]){const a=ks[i-1],b=ks[i],t=ease((p-a[0])/(b[0]-a[0]));return a.map((v,j)=>v+(b[j]-v)*t)}}return ks[ks.length-1]}
+let tick=false;
+function frame(){tick=false;const y=scrollY,vw=innerWidth,vh=innerHeight;
+ if(!RM){const p=y/vh,k=pos(p,vw<860?KM:K),w=bk.offsetWidth,h=bk.offsetHeight;
+  bk.style.transform=`translate(${k[1]*vw-w/2}px,${k[2]*vh-h/2}px) rotate(${k[3]}deg) scale(${k[4]})`;
+  bk.style.opacity=k[5];bk.style.visibility=k[5]<.01?"hidden":"visible";
+  const hp=Math.min(1,y/vh);L1.forEach((s,i)=>s.style.transform=`translateY(${hp*(18+(i%3)*8)}px)`);
+  const r=$("#end").getBoundingClientRect(),e=Math.min(1,Math.max(0,1-r.top/vh+.4)),n=L2.length;
+  L2.forEach((s,i)=>{const d=(i-(n-1)/2)/n;s.style.transform=`translate(${d*(1-e)*vw*.5}px,${e*14}px)`})}
+ else{bk.style.visibility="hidden"}}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);
+render();frame();
+</script>
+</body>
+</html>
